@@ -1,0 +1,73 @@
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white">
+  <div class="mx-auto flex min-h-14 max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
+    <!-- Logo CampusSkill -->
+    <a routerLink="/dashboard" class="flex items-center gap-2.5 text-slate-900">
+      <span
+        class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#4F46E5] text-xs font-bold text-white"
+      >
+        CS
+      </span>
+      <span class="text-base font-semibold tracking-tight text-slate-900">CampusSkill</span>
+    </a>
+
+    <!-- Liens de navigation -->
+    <nav class="flex flex-wrap items-center gap-1" aria-label="Navigation principale">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="bg-slate-100 text-slate-900 font-medium"
+        class="rounded-md px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      >
+        Tableau de bord
+      </a>
+      <a
+        routerLink="/skills"
+        routerLinkActive="bg-slate-100 text-slate-900 font-medium"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="rounded-md px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      >
+        Compétences
+      </a>
+      <a
+        routerLink="/skills/new"
+        routerLinkActive="bg-slate-100 text-slate-900 font-medium"
+        class="rounded-md px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      >
+        Proposer
+      </a>
+      <a
+        routerLink="/requests"
+        routerLinkActive="bg-slate-100 text-slate-900 font-medium"
+        class="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+      >
+        <span>Demandes</span>
+        @if (state.pendingRequestsCount() > 0) {
+          <span
+            class="num inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-100 px-1.5 text-xs font-medium text-amber-800"
+          >
+            {{ state.pendingRequestsCount() }}
+          </span>
+        }
+      </a>
+    </nav>
+
+    <!-- Étudiant connecté + Déconnexion -->
+    <div class="flex items-center gap-2.5">
+      @if (auth.currentUser(); as user) {
+        <span class="text-xs font-medium text-slate-800">{{ user.name }}</span>
+        <span
+          class="rounded border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-800"
+        >
+          Étudiant
+        </span>
+      }
+
+      <button
+        type="button"
+        (click)="onLogout()"
+        class="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+      >
+        Déconnexion
+      </button>
+    </div>
+  </div>
+</header>
